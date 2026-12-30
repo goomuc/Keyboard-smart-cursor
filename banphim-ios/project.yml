@@ -1,0 +1,41 @@
+name: VNKeyboard
+options:
+  deploymentTarget: {iOS: "15.0"}
+settings:
+  base: {SWIFT_VERSION: "5.0", TARGETED_DEVICE_FAMILY: "1"}
+targets:
+  VNKeyboard:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Bàn phím Việt
+        UILaunchScreen: {}
+    settings:
+      base: {PRODUCT_BUNDLE_IDENTIFIER: com.example.vnkeyboard}
+    dependencies:
+      - target: Keyboard
+  Keyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard]
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: Việt cổ điển
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: vi-VN
+            RequestsOpenAccess: true
+    settings:
+      base: {PRODUCT_BUNDLE_IDENTIFIER: com.example.vnkeyboard.keyboard}
+schemes:
+  VNKeyboard:
+    build:
+      targets: {VNKeyboard: all}
